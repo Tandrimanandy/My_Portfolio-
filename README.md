@@ -130,6 +130,14 @@ Each card below describes a function of the site.
   </tr>
 </table>
 
+
+---
+
+## Repo Architecture diagram  :
+
+<img width="4644" height="5720" alt="diagram" src="https://github.com/user-attachments/assets/2c245f4f-8b7e-4d49-8833-882926de81fc" />
+
+
 ---
 
 ## Tech Stack & Why I Chose It
