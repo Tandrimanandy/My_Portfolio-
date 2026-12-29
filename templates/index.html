@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandrima Nandy | Software Developer, AI &amp; Data Enthusiast</title>
+<meta name="description" content="Portfolio of Tandrima Nandy: Python, Flask, AI, data engineering and cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='project-gallery-5') }}">
+</head>
+<body>
+<audio id="portfolio-audio" src="{{ url_for('static', filename='sub_clair-space-ambient-638873.mp3') }}" loop preload="none"></audio>
+<canvas id="space" aria-hidden="true"></canvas>
+<script defer src="{{ url_for('static', filename='js/space.js', v='clear-planets-7') }}"></script>
+<div class="zoom-ctl" aria-label="Universe zoom">
+  <button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zreset" aria-label="Reset view">&#8634;</button>
+</div>
+<button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn background music on">
+  <span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Music: Off</span>
+</button>
+
+<header class="nav" id="nav">
+  <a href="#home" class="brand">&lt;TN/&gt;</a>
+  <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  <nav id="menu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#n8n">N8N AI</a>
+    <a href="#experience">Experience</a><a href="#education">Education</a><a href="#certifications">Certifications</a>
+    <a href="#journey">Journey</a><a href="#contact">Contact</a>
+    <span class="dot" id="dot"></span>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="hero-text">
+    <p class="mono tag">WELCOME TO MY WEBSITE</p>
+    <h1>I'm <span class="gold">Tandrima Nandy</span></h1>
+    <h2 class="role-heading mono" aria-label="Software Engineer, Full-Stack Developer, AI and Data Enthusiast, Cloud Learner"><span id="typed-role" aria-hidden="true">Software Engineer</span><span class="typing-cursor" aria-hidden="true"></span></h2>
+    <p class="lead">I'm a BCA and MCA graduate with a strong foundation in <b>Computer Science, Python, Web Development, AI, Data Engineering, and Cloud Computing</b>. I enjoy turning ideas and data into practical, intelligent, user-focused digital solutions.</p>
+    <p class="lead">Hands-on with <b>Python, Flask, SQL, SQLite, Pandas, NumPy, HTML, CSS, JavaScript, AWS, Big Data</b>, and AI-based development. Projects: <b>Data Sense AI</b> and <b>Symptom Sense AI</b>.</p>
+    <p class="mono small">Currently exploring: AI Engineering, Data Engineering, Cloud Computing, Full-Stack Development</p>
+    <p class="quote">"Building intelligent solutions where Code, Data &amp; AI meet."</p>
+    <div class="btns">
+      <a class="btn" href="#projects">View Projects</a>
+      <a class="btn primary" href="#resume">Resume</a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
+    </div>
+  </div>
+  <div class="portrait-wrap" id="portrait">
+    <div class="ring r1"><i></i></div><div class="ring r2"><i></i></div>
+    <div class="portrait">
+      <img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Tandrima Nandy" onerror="this.remove()">
+      <span class="initials">TN</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="title">About Me</h2>
+  <div class="about-grid">
+    <div class="card glass term">
+      <p class="mono tag">about.md</p>
+      <p>I'M From Kolkata, West Bengal, India -- So I'm MCA Passout and aspiring Software Engineer passionate about building innovative, user-focused applications. I enjoy Python, web development, cloud technologies and AI-driven solutions, and I love solving real-world problems through clean code, continuous learning and creative thinking.</p>
+      <p>I'm best at Python development, AI and NLP implementation. I'm open to Web Development, Software Engineering, Cloud Development and IT/technical work, backed by course projects in coding, team leading and debugging, plus certifications in Web Development, Data Engineering, AI/ML and App Development.</p>
+    </div>
+    <div class="orbit-list">
+      {% for t,d in [('BCA','Computer Applications foundation'),('MCA','CGPA 9.09, top 5%')] %}
+      <div class="chip glass"><b>{{ t|safe }}</b><small>{{ d }}</small></div>
+      {% endfor %}
+      <div class="chip glass about-profile">
+        <h3>Languages</h3>
+        <ul>{% for item in ['English (Working)', 'Hindi (Native)', 'Bengali (Native)'] %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+      <div class="chip glass about-profile">
+        <h3>Strengths</h3>
+        <ul>{% for item in ['Time Management', 'Problem-Solving', 'Guideline-Driven Precision', 'Collaboration', 'Leadership', 'Communication'] %}<li>{{ item }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="title">Skills &amp; Tech Universe</h2>
+  <p class="sub mono">Connected technologies · hover to pause · tap to explore</p>
+  <button class="btn mono" id="skills-motion" type="button" aria-pressed="false">Pause tech chains</button>
+  <div class="skill-groups">
+    {% for cat, items in skills.items() %}
+    <div class="card glass tech-chain">
+      <h3 class="mono">{{ cat }}</h3>
+      <div class="chain-window">
+        <div class="nodes">
+          {% for copy in range(2) %}
+          <div class="chain-segment"{% if copy %} aria-hidden="true"{% endif %}>
+            {% for s in items %}
+            {% set website = skill_websites.get(s.name) %}
+            {% if website %}
+            <a class="node" href="{{ website }}" target="_blank" rel="noopener noreferrer" data-desc="{{ s.description }}"{% if copy %} tabindex="-1"{% endif %}>
+              <img class="tech-symbol" src="https://www.google.com/s2/favicons?domain={{ website.split('/')[2] }}&amp;sz=64" width="22" height="22" alt="">{{ s.name }}
+            </a>
+            {% else %}
+            <button type="button" class="node" data-desc="{{ s.description }}"{% if copy %} tabindex="-1"{% endif %}><span aria-hidden="true">&lt;/&gt;</span>{{ s.name }}</button>
+            {% endif %}
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="desc mono" id="skill-desc" aria-live="polite">&gt; hover or focus for details · select a skill to open its website in a new tab</p>
+</section>
+
+<section id="projects">
+  <h2 class="title">Projects</h2>
+  <div class="cert-carousel" id="project-carousel" role="region" aria-label="Projects">
+    <button type="button" class="cert-nav prev" aria-label="Previous project">&#10094;</button>
+    <div class="cert-viewport"><div class="projects">
+    {% for p in projects %}
+    <article class="card glass project">
+      {% if p.gallery %}
+      <div class="gallery" aria-label="{{ p.name }} screenshots">
+        <div class="gal-stage">
+          <button class="gal-main" type="button" aria-label="Open screenshot full size"><img src="{{ url_for('static', filename=p.gallery[0].src) }}" alt="{{ p.gallery[0].cap }}"></button>
+          <button class="gal-nav prev" type="button" aria-label="Previous screenshot">&#10094;</button>
+          <button class="gal-nav next" type="button" aria-label="Next screenshot">&#10095;</button>
+        </div>
+        <p class="gal-cap mono small"></p>
+        <div class="thumbs">
+          {% for g in p.gallery %}<button class="thumb{{ ' on' if loop.first }}" type="button" data-src="{{ url_for('static', filename=g.src) }}" data-cap="{{ g.cap }}"><img loading="lazy" src="{{ url_for('static', filename=g.src) }}" alt="{{ g.cap }}"></button>{% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <div class="shot">
+        <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }} screenshot" onerror="this.remove()">
+        <span class="mono">{{ p.name }} screenshot</span>
+      </div>
+      {% endif %}
+      <h3 class="gold">{{ p.name }}</h3>
+      <p>{{ p.description }}</p>
+      <ul class="feat">{% for f in p.features|split %}<li>{{ f }}</li>{% endfor %}</ul>
+      <div class="tags">{% for t in p.tech|split %}<span class="mono">{{ t }}</span>{% endfor %}</div>
+      {% if p.resources %}
+      <div class="project-resources">
+        <p class="mono small resource-label">Project files</p>
+        <div class="resource-links">
+          {% for label, path in p.resources %}<a class="resource-link" href="{{ url_for('static', filename=path) }}" target="_blank" rel="noopener" download>{{ label }}</a>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      <div class="btns">
+        {% if p.live_url %}<a class="btn primary" href="{{ p.live_url }}" target="_blank" rel="noopener">Live Demo</a>{% endif %}
+        <a class="btn" href="{{ p.github_url }}" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+    {% endfor %}
+    </div></div>
+    <button type="button" class="cert-nav next" aria-label="Next project">&#10095;</button>
+  </div>
+  {% if projects|length > 1 %}<button class="btn mono" id="project-motion" type="button" hidden>Pause projects</button>{% endif %}
+</section>
+
+<section id="n8n">
+  <h2 class="title">N8N Agentic AI</h2>
+  <p class="sub mono">a RAG agent that answers only from my own documents</p>
+  <div class="card glass ai-intro">
+    <p>I built a RAG (Retrieval-Augmented Generation) assistant in <b>n8n</b>. It reads documents stored in Google Drive, saves them as searchable vectors in <b>Pinecone</b>, and answers questions using only that content. I tested it on a PTO (leave) policy, and it says so when a question is not covered by the document.</p>
+  </div>
+  <div class="n8n-overview-grid">
+  <div class="rag-explanations">
+    <h3 class="workflow-gallery-title mono">RAG explanations</h3>
+    <div class="concepts">
+    {% for t,d in concepts %}
+    <div class="rag-definition">
+      <h4>{{ t }}</h4>
+      <p>{{ d }}</p>
+    </div>
+    {% endfor %}
+    </div>
+  </div>
+  {% if ai_gallery %}
+  <div class="workflow-launcher">
+    <h3 class="workflow-gallery-title mono">N8N workflow photos</h3>
+    <article class="card glass folder-card workflow-card">
+      <button class="concept-trigger" type="button" aria-expanded="false" aria-controls="concept-modal"
+              data-title="Complete N8N workflow"
+              data-description="Open the complete workflow gallery to see all 8 N8N screenshots and the explanation for every step.">
+        <span class="concept-thumb workflow-thumb"><img loading="lazy" src="{{ url_for('static', filename=ai_gallery[0].src) }}" alt="Complete N8N workflow"></span>
+        <span class="concept-summary"><strong>Complete N8N workflow</strong><span class="workflow-count mono">{{ ai_gallery|length }} photos inside</span><span class="concept-hint mono">Tap to open <span aria-hidden="true">&#8599;</span></span></span>
+      </button>
+    </article>
+  </div>
+  {% endif %}
+  </div>
+  <div class="concept-modal" id="concept-modal" role="dialog" aria-modal="true" aria-labelledby="concept-modal-title" hidden>
+    <div class="concept-modal-panel">
+      <div class="concept-modal-head">
+        <div><p class="mono small">N8N WORKFLOW EXPLORER</p><h3 id="concept-modal-title">Concept details</h3><p id="concept-modal-description"></p></div>
+        <button class="concept-modal-close" type="button" aria-label="Close concept details">&#10005; <span>Close</span></button>
+      </div>
+      <div class="concept-photo-grid">
+        {% for g in ai_gallery %}
+        <figure class="concept-photo-card">
+          <div class="concept-photo-number mono">{{ '%02d'|format(loop.index) }}</div>
+          <a href="{{ url_for('static', filename=g.src) }}" target="_blank" rel="noopener" aria-label="View {{ g.cap }} at original resolution (new tab)">
+            <img loading="lazy" src="{{ url_for('static', filename=g.src) }}" alt="{{ g.cap }}">
+          </a>
+          <figcaption><strong>{{ g.cap }}</strong><span>{{ ai_image_explanations[loop.index0] if loop.index0 < ai_image_explanations|length else 'A documented step in the N8N workflow.' }}</span></figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="card glass flows">
+    {% for t,steps in flows %}
+    <div class="flow">
+      <p class="mono small">{{ t }}</p>
+      <div class="tags flow-steps">{% for s in steps|split %}<span class="mono">{{ s }}</span>{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="experience">
+  <h2 class="title">Experience</h2>
+  <div class="timeline">
+    {% for e in experience %}
+    <div class="tl-item card glass">
+      <h3>{{ e.title }}</h3>
+      <p class="gold">{{ e.place }}</p><p class="mono small">{{ e.period }}</p>
+      <ul>{% for x in e.points|split %}<li>{{ x }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="education">
+  <h2 class="title">Education</h2>
+  <div class="timeline">
+    {% for e in education %}
+    <div class="tl-item card glass">
+      <h3>{{ e.title }}</h3>
+      <p class="gold">{{ e.place }}</p><p class="mono small">{{ e.period }}</p>
+      <p><b>{{ e.score }}</b></p>
+      <div class="tags">{% for x in e.points|split %}<span class="mono">{{ x }}</span>{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="resume">
+  <h2 class="title">Resume</h2>
+  <p>View my experience, education, and technical skills in my resume.</p>
+  <a class="btn primary" href="{{ url_for('static', filename='Tandrima_Nandy_Resume_Updated.pdf') }}" target="_blank" rel="noopener">View Resume</a>
+</section>
+
+<section id="certifications">
+  <h2 class="title">Certifications &amp; Achievements</h2>
+  <div class="cert-carousel" id="cert-carousel" aria-label="Certifications carousel">
+    <button class="cert-nav prev" type="button" data-step="-1" aria-label="Previous certification">&#10094;</button>
+    <div class="cert-viewport">
+      <div class="certs">
+    {% for c in certs %}
+    <div class="card glass cert {{ 'award' if c.kind == 'Achievement' }}">
+      {% if c.image %}
+      <a class="cert-img" href="{{ url_for('static', filename=c.image) }}" target="_blank" rel="noopener" aria-label="Open {{ c.title }} certificate">
+        <img src="{{ url_for('static', filename=c.image) }}" alt="{{ c.title }} certificate" loading="lazy">
+      </a>
+      {% endif %}
+      <span class="mono small">{{ c.kind }}</span>
+      <h3>{{ c.title }}</h3><p>{{ c.issuer }}</p>
+      {% if c.date %}<p class="mono small">{{ c.date }}</p>{% endif %}
+      {% if c.credential %}<p class="mono small cred">{{ c.credential }}</p>{% endif %}
+      {% if c.url %}<a class="mono small" href="{{ c.url }}" target="_blank" rel="noopener">View certificate &rarr;</a>{% endif %}
+    </div>
+    {% endfor %}
+      </div>
+    </div>
+    <button class="cert-nav next" type="button" data-step="1" aria-label="Next certification">&#10095;</button>
+  </div>
+  <p class="cert-hint mono small">Use the arrows or swipe to explore</p>
+</section>
+
+<section id="journey">
+  <h2 class="title">My Journey</h2>
+  <p class="sub mono">click a milestone</p>
+  <div class="journey" id="journey-path">
+    {% for t,d in [('BCA','Started with Computer Applications at Techno India University (2021-2024) and graduated as Bronze Medallist.'),('MCA','Postgraduate studies (2024-2026) with CGPA 9.09, top 5% of the cohort.'),('Web Development','Interned as a Web Developer at Interns Elite (Feb-Mar 2023) building Flask apps.'),('Data Engineering','Learned Big Data, data mining and earned the AICTE Data Engineering certification.'),('AI','Built NLP and AI-driven projects like Data Sense AI and Symptom Sense AI.'),('Cloud Computing','Working with AWS S3 and EC2 and cloud fundamentals.'),('Software Development','Growing into a full-stack software engineer building real-world solutions.')] %}
+    <button class="stop" data-info="{{ d }}"><i></i><span>{{ t }}</span></button>
+    {% endfor %}
+  </div>
+  <p class="desc mono" id="journey-info" aria-live="polite">&gt; pick a stop on the route</p>
+</section>
+
+<section id="contact">
+  <h2 class="title">Contact</h2>
+  <div class="contact-grid">
+    <div class="card glass contact-details">
+      <p>Open to opportunities in software development, AI, data engineering, and cloud computing.</p>
+      <a id="contact-email" href="mailto:nandytandrima@gmail.com">nandytandrima@gmail.com</a>
+      <button id="copy-email" class="btn primary" type="button">Copy Email</button>
+      <span id="copy-status" class="small" role="status"></span>
+      <div class="social-icons" role="group" aria-label="Social profiles">
+        <a href="https://www.linkedin.com/in/tandrima-nandy/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><b aria-hidden="true">in</b></a>
+        <a href="https://github.com/Tandrimanandy" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="https://www.instagram.com/ms.nandy_bolchi/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r=".6"/></svg></a>
+        <a href="https://leetcode.com/u/TandrimaNandy/" aria-label="LeetCode" title="LeetCode" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 2-10 10q-2 2 0 4l5 5q2 2 5 0l2-2M10 7q3-3 6 0l2 2M11 14h10"/></svg></a>
+        <a href="https://www.threads.com/@ms.nandy_bolchi" aria-label="Threads" title="Threads" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20 7c-1-3-4-5-8-5-6 0-9 4-9 10s3 10 9 10c5 0 8-3 8-6 0-4-5-6-9-5-4 1-3 6 1 6 3 0 4-3 4-6 0-5-5-6-7-3"/></svg></a>
+      </div>
+    </div>
+    <form class="card glass portal" id="contact-form" data-email-mode="{{ 'true' if contact_by_email else 'false' }}" novalidate>
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+      <button class="btn primary" type="submit">{{ 'Open Email Draft' if contact_by_email else 'Send Message' }}</button>
+      {% if contact_by_email %}<p class="small">Opens your email app with a draft. Send it there to deliver your message, or copy the email address beside this form.</p>{% endif %}
+      <p class="mono small" id="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>Tandrima Nandy</b><span>Software Developer | AI &amp; Data Enthusiast</span>
+  <p><a href="https://github.com/Tandrimanandy">GitHub</a> <a href="https://www.linkedin.com/in/tandrima-nandy/">LinkedIn</a> <a href="mailto:nandytandrima@gmail.com">Email</a></p>
+  <p class="mono small">&copy; 2026 Tandrima Nandy &middot; Made with Code &amp; Curiosity</p>
+</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <button class="lb-close" aria-label="Close">&times;</button>
+  <button class="gal-nav prev" aria-label="Previous">&#10094;</button>
+  <figure><img id="lb-img" alt=""><figcaption class="mono small" id="lb-cap"></figcaption></figure>
+  <button class="gal-nav next" aria-label="Next">&#10095;</button>
+</div>
+<script src="{{ url_for('static', filename='js/main.js', v='deep-space-1') }}"></script>
+</body>
+</html>
